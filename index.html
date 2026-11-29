@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Aman Kumar — Technical Artist and 3D Generalist. 3D production, immersive experiences, and technical workflows.">
+  <title>Aman Kumar — Technical Artist &amp; 3D Generalist</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #000; color: #ededed; }
+    a { color: inherit; }
+    .hero { position: relative; min-height: max(450px, 56.01vw); overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 42% 65% at 50% 48%, #26303391 0%, #06090b00 78%) center / cover no-repeat, url('wireframe-rocks-desktop.webp') center / cover no-repeat #050607; }
+    .hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url('stone-grain.svg'), radial-gradient(circle at 1px 1px, #a4c0c221 .6px, transparent 1px); background-repeat: repeat; background-size: 512px 512px, 4px 4px; opacity: .38; mix-blend-mode: screen; mask-image: linear-gradient(to bottom, transparent 0%, transparent 13%, #000 38%); }
+    .art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .art-mobile { display: none; }
+    .prism-link { cursor: pointer; }
+    .prism-link path { fill: transparent; stroke: transparent; transition: fill .2s ease, stroke .2s ease; }
+    .prism-link:hover path, .prism-link:focus-visible path { fill: #ffffff0a; stroke: #ffffff70; stroke-width: 1; }
+    .prism-word { fill: #e5e5e5; opacity: .58; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-anchor: middle; pointer-events: none; transition: opacity .2s ease; }
+    .prism-link:hover .prism-word, .prism-link:focus-visible .prism-word { opacity: .95; }
+    .prism-link:focus-visible { outline: none; }
+    .floating-prism { animation: prism-float 5s ease-in-out infinite; filter: drop-shadow(0 22px 24px #0008); }
+    @keyframes prism-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    .site-header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 22px clamp(24px, 5.1vw, 80px); }
+    .brand { font-size: clamp(18px, 2.05vw, 25px); line-height: 1.2; letter-spacing: -.055em; white-space: nowrap; text-decoration: none; font-weight: 400; }
+    .brand span { display: block; margin-top: 3px; color: #a7a7a7; font-size: 12px; line-height: 1.3; letter-spacing: .015em; }
+    .nav { display: flex; gap: 31px; padding-top: 5px; }
+    .nav a { font-size: 14px; line-height: 1.2; text-decoration: none; letter-spacing: -.025em; transition: opacity .2s ease; }
+    .nav a:hover, .nav a:focus-visible { opacity: .6; }
+    .menu-toggle { display: none; }
+    .details { padding: clamp(96px, 12vw, 150px) clamp(24px, 5.1vw, 80px); border-top: 1px solid #1b1b1b; }
+    .about { padding-top: clamp(48px, 4.5vw, 64px); padding-bottom: clamp(48px, 4.5vw, 64px); }
+    .details-inner { max-width: 1320px; margin: auto; }
+    .eyebrow { color: #898989; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+    .details h2 { margin: 22px 0; font-size: clamp(48px, 8vw, 104px); line-height: .98; font-weight: 400; letter-spacing: -.075em; }
+    .about-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 44px; padding-bottom: clamp(36px, 3.5vw, 48px); border-bottom: 1px solid #292929; }
+    .about-intro h2 { margin-bottom: 0; }
+    .about-summary { padding-bottom: 7px; }
+    .about-role { margin: 0 0 20px; color: #e8e8e8; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.15; letter-spacing: -.045em; }
+    .about-summary p:last-child { max-width: 48ch; margin: 0; color: #a4a4a4; font-size: 16px; line-height: 1.7; }
+    .profile-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr); gap: clamp(56px, 7vw, 100px); padding-top: clamp(36px, 3.5vw, 48px); }
+    .profile-block + .profile-block { margin-top: 52px; }
+    .profile-title { margin: 0 0 26px; color: #aaa; font-size: 12px; font-weight: 400; letter-spacing: .19em; text-transform: uppercase; }
+    .company-name { margin: 0 0 28px; font-size: clamp(22px, 2.4vw, 30px); font-weight: 400; line-height: 1.2; letter-spacing: -.045em; }
+    .experience-timeline { position: relative; padding-left: 44px; }
+    .experience-timeline::before { content: ''; position: absolute; top: 7px; bottom: 4px; left: 6px; width: 1px; background: linear-gradient(#b5b5b5 0%, #626262 50%, #272727 100%); }
+    .experience-item { position: relative; }
+    .experience-item::before { content: ''; position: absolute; top: 2px; left: -44px; width: 13px; height: 13px; border: 1px solid #777; border-radius: 50%; background: #050505; box-shadow: 0 0 0 5px #000; }
+    .experience-item:first-child::before { border-color: #f2f2f2; background: #e5e5e5; }
+    .experience-item + .experience-item { margin-top: 48px; }
+    .timeline-date { display: block; margin-bottom: 15px; color: #999; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+    .experience-item:first-child .timeline-date { color: #d8d8d8; }
+    .experience-item .role { margin: 0; color: #e2e2e2; font-size: clamp(19px, 2vw, 24px); font-weight: 400; line-height: 1.25; letter-spacing: -.035em; }
+    .education-item .dates { color: #898989; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .experience-item ul, .profile-list { margin: 25px 0 0; padding-left: 18px; color: #a9a9a9; font-size: 15px; line-height: 1.65; }
+    .experience-item li + li, .profile-list li + li { margin-top: 10px; }
+    .profile-list { margin-top: 0; }
+    .education-section { margin-top: clamp(48px, 5vw, 72px); padding-top: clamp(36px, 3.5vw, 48px); border-top: 1px solid #292929; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 60px); }
+    .education-item { padding-top: 22px; border-top: 1px solid #323232; }
+    .education-item h4 { margin: 0; font-size: clamp(20px, 2.2vw, 27px); font-weight: 400; line-height: 1.2; letter-spacing: -.045em; }
+    .education-item p { margin: 8px 0 4px; color: #aaa; font-size: 14px; line-height: 1.5; }
+    .education-item .dates { display: block; margin-top: 8px; }
+    .work-section { padding: clamp(44px, 5vw, 72px) clamp(24px, 5.1vw, 80px) clamp(48px, 4.5vw, 64px); border-top: 1px solid #1b1b1b; }
+    .work-inner { max-width: 1320px; margin: 0 auto; }
+    .category-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .category-links a { padding: 10px 14px; border: 1px solid #323232; border-radius: 100px; color: #bababa; font-size: 12px; text-decoration: none; transition: color .2s, border-color .2s; }
+    .category-links a:hover, .category-links a:focus-visible { color: #fff; border-color: #888; }
+    .work-category { padding-top: 54px; scroll-margin-top: 20px; }
+    #immersive-design { padding-top: 26px; }
+    .work-category + .work-category { margin-top: 76px; border-top: 1px solid #242424; }
+    .category-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 24px; }
+    .category-heading h3 { margin: 0; font-size: clamp(28px, 3.2vw, 42px); font-weight: 400; letter-spacing: -.055em; }
+    .category-heading span { color: #777; font-size: 12px; letter-spacing: .14em; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; row-gap: 42px; }
+    .video-card { min-width: 0; }
+    .video-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 13px); justify-self: center; }
+    #production-art .video-grid { display: flex; gap: 26px; overflow-x: auto; padding-bottom: 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #666 #171717; }
+    #production-art .video-card { flex: 0 0 calc((100% - 26px) / 2); scroll-snap-align: start; }
+    #production-art .video-card:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: auto; }
+    #production-art .video-grid::-webkit-scrollbar { height: 8px; }
+    #production-art .video-grid::-webkit-scrollbar-track { background: #171717; }
+    #production-art .video-grid::-webkit-scrollbar-thumb { background: #666; border-radius: 8px; }
+    .production-nav { display: flex; align-items: center; gap: 9px; }
+    .production-nav span { margin-right: 9px; }
+    .production-nav button { width: 38px; height: 38px; border: 1px solid #464646; border-radius: 50%; background: #111; color: #eee; font: inherit; font-size: 18px; cursor: pointer; transition: border-color .2s, background .2s; }
+    .production-nav button:hover:not(:disabled), .production-nav button:focus-visible { border-color: #aaa; background: #242424; }
+    .production-nav button:disabled { opacity: .35; cursor: default; }
+    .production-nav button[data-production-autoplay][aria-pressed="true"] { border-color: #72cfd0; color: #d6ffff; }
+    .video-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #282828; background: linear-gradient(135deg, #090909, #181818 55%, #080808); }
+    .video-stage::before { content: ''; position: absolute; inset: -35% 27%; transform: rotate(30deg); background: linear-gradient(90deg, #111, #303030 50%, #0c0c0c); }
+    .video-stage::after { content: ''; position: absolute; left: -10%; right: -10%; top: 54%; height: 1px; transform: rotate(-14deg); background: #ffffff20; }
+    .video-card:nth-child(2) .video-stage::before { transform: rotate(-26deg); inset: -35% 34%; }
+    .video-card:nth-child(3) .video-stage::before { transform: rotate(56deg); inset: -35% 37%; }
+    #technical-problem-solving .video-stage { background: radial-gradient(circle at 50% 50%, #222 0, #090909 57%); }
+    #production-art .video-stage { background: linear-gradient(155deg, #181818, #050505 70%); }
+    .video-placeholder { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; }
+    .video-placeholder .slot-number { color: #b4b4b4; font-size: 11px; letter-spacing: .18em; }
+    .video-placeholder .slot-status { align-self: flex-start; padding: 7px 9px; border: 1px solid #ffffff38; background: #070707af; color: #ddd; font-size: 11px; letter-spacing: .04em; }
+    .video-stage video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0a0a0a; }
+    .video-stage.portrait video { object-fit: contain; }
+    .video-stage.has-video::before, .video-stage.has-video::after, .video-stage.has-video .video-placeholder { display: none; }
+    .video-stage.has-video video { display: block; }
+    .video-stage.image-stage { background: #061720; }
+    .video-stage.image-stage::before, .video-stage.image-stage::after { display: none; }
+    .image-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .image-stage-status { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 20px; background: linear-gradient(transparent 48%, #000b); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+    .image-stage-status span { padding: 8px 11px; border: 1px solid #b7ffff7a; background: #041b22dd; color: #e7ffff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .image-stage:hover .image-stage-status, .image-stage:focus-visible .image-stage-status { opacity: 1; }
+    .image-stage:focus-visible { outline: 2px solid #80faff; outline-offset: 3px; }
+    .video-variants { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+    .video-variants button { border: 1px solid #373737; border-radius: 100px; padding: 8px 13px; background: transparent; color: #aaa; font: inherit; font-size: 12px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .video-variants button:hover, .video-variants button:focus-visible { color: #fff; border-color: #999; }
+    .video-variants button[aria-pressed="true"] { color: #fff; border-color: #777; background: #242424; }
+    .video-copy { padding: 18px 0 6px; }
+    .video-copy .video-number { color: #777; font-size: 11px; letter-spacing: .14em; }
+    .video-copy h4 { margin: 10px 0 9px; font-size: 20px; font-weight: 400; letter-spacing: -.045em; }
+    .video-copy p { max-width: 36ch; margin: 0; color: #959595; font-size: 14px; line-height: 1.5; }
+    .tech-details summary { display: block; list-style: none; cursor: pointer; }
+    .tech-details summary::-webkit-details-marker { display: none; }
+    .tech-details summary:focus-visible { outline: 2px solid #80faff; outline-offset: 5px; }
+    .tech-stage { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #2b3739; background: #080c0e; }
+    .tech-stage img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .tech-details summary:hover .tech-stage img { transform: scale(1.025); }
+    .tech-stage-label { position: absolute; left: 17px; bottom: 17px; padding: 7px 10px; border: 1px solid #8edbdd77; background: #061216d9; color: #d8f7f7; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .tech-meta { display: block; padding: 18px 0 6px; }
+    .tech-meta .video-number { color: #777; font-size: 11px; letter-spacing: .14em; }
+    .tech-title-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 10px; }
+    .tech-title { font-size: 20px; font-weight: 400; letter-spacing: -.045em; }
+    .tech-arrow { flex: none; color: #a0e9ea; font-size: 22px; line-height: 1; transition: transform .2s ease; }
+    .tech-details[open] .tech-arrow { transform: rotate(45deg); }
+    .tech-description { margin-top: 13px; padding: 18px 20px; border-left: 1px solid #73d6d8; background: #0a1113; }
+    .tech-description p { max-width: 56ch; margin: 0; color: #b2bfc0; font-size: 14px; line-height: 1.6; }
+    .contact { min-height: 50svh; padding-top: clamp(48px, 4.5vw, 64px); padding-bottom: clamp(64px, 7vw, 88px); }
+    .contact h2 { margin-bottom: 42px; }
+    .contact-primary { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(21px, 4vw, 48px); letter-spacing: -.05em; text-decoration: none; border-bottom: 1px solid #888; padding-bottom: 10px; }
+    .contact-primary:hover, .contact-primary:focus-visible, .contact-item a:hover, .contact-item a:focus-visible { color: #fff; border-color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 90px; }
+    .contact-item { padding-top: 22px; border-top: 1px solid #333; min-width: 0; }
+    .contact-item span { display: block; margin-bottom: 14px; color: #888; font-size: 12px; letter-spacing: .17em; text-transform: uppercase; }
+    .contact-item a { color: #d9d9d9; font-size: 16px; text-decoration: none; border-bottom: 1px solid transparent; overflow-wrap: anywhere; }
+    .footer { padding: 24px clamp(24px, 8vw, 128px); color: #777; font-size: 12px; border-top: 1px solid #1b1b1b; }
+    @media (max-width: 900px) {
+      .video-grid { grid-template-columns: 1fr; gap: 36px; }
+      .video-card:last-child:nth-child(odd) { grid-column: auto; width: 100%; }
+      #production-art .video-card { flex-basis: min(75vw, 560px); }
+    }
+    @media (max-width: 700px) {
+      .hero { min-height: 100svh; background-image: radial-gradient(ellipse 48% 52% at 50% 49%, #26303391 0%, #06090b00 78%), url('wireframe-rocks-mobile.webp'); }
+      .art-desktop { display: none; }
+      .art-mobile { display: block; }
+      .prism-word { font-size: 9px; letter-spacing: .16em; }
+      .site-header { align-items: center; padding: 22px 22px; }
+      .brand { max-width: 245px; font-size: 17px; white-space: normal; }
+      .brand span { font-size: 10px; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #555; border-radius: 50%; background: #101010; color: #eee; cursor: pointer; font-size: 22px; line-height: 1; }
+      .nav { display: none; position: absolute; top: 72px; right: 22px; flex-direction: column; gap: 0; width: 180px; padding: 8px; border: 1px solid #2b2b2b; background: #101010; box-shadow: 0 16px 40px #000a; }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px; font-size: 15px; }
+      .about-intro, .profile-layout { grid-template-columns: 1fr; }
+      .about-intro { gap: 32px; }
+      .profile-layout { gap: 54px; }
+      .education-grid { grid-template-columns: 1fr; }
+      .experience-timeline { padding-left: 34px; }
+      .experience-timeline::before { left: 5px; }
+      .experience-item::before { left: -34px; width: 11px; height: 11px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 64px; }
+      .work-category { padding-top: 42px; }
+      #immersive-design { padding-top: 24px; }
+      .work-category + .work-category { margin-top: 56px; }
+      #production-art .video-card { flex-basis: 84vw; }
+      .production-nav { gap: 6px; }
+      .production-nav span { display: none; }
+      .production-nav button { width: 34px; height: 34px; }
+    }
+    @media (min-width: 501px) and (max-width: 700px) {
+      .art-mobile { transform: scale(1.42); }
+    }
+    @media (max-width: 500px) { .hero { background-size: cover, 100% 100%; } }
+    @media (hover: none) { .image-stage-status { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav a, .prism-link path { transition: none; } .floating-prism { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="home" aria-label="Home">
+      <svg class="art art-desktop" viewBox="0 0 1173 657" preserveAspectRatio="xMidYMid slice" aria-label="Floating interactive triangular prism">
+        <defs>
+          <linearGradient id="prismTopDesktop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#151515"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient>
+          <linearGradient id="prismLeftDesktop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#414141"/><stop offset="1" stop-color="#292929"/></linearGradient>
+          <linearGradient id="prismRightDesktop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111"/><stop offset="1" stop-color="#080808"/></linearGradient>
+        </defs>
+        <g transform="translate(305 -30)"><g class="floating-prism">
+        <g pointer-events="none" stroke-linejoin="round">
+          <path d="M66 166 496 166 272 319Z" fill="url(#prismTopDesktop)" stroke="#545454" stroke-width="1"/>
+          <path d="M66 166 272 319 276 558Z" fill="url(#prismLeftDesktop)" stroke="#686868" stroke-width="1"/>
+          <path d="M496 166 272 319 276 558Z" fill="url(#prismRightDesktop)" stroke="#363636" stroke-width="1"/>
+          <path d="M66 166 272 319 496 166" fill="none" stroke="#8a8a8a" stroke-width=".8"/>
+        </g>
+        <a class="prism-link" href="#immersive-design" aria-label="Explore Immersive Design from top face"><path d="M66 166 496 166 272 319Z"/><text class="prism-word" x="281" y="232">INTERACTION</text></a>
+        <a class="prism-link" href="#technical-problem-solving" aria-label="Explore Technical Problem Solving from left face"><path d="M66 166 272 319 276 558Z"/><text class="prism-word" x="205" y="355">TECH</text></a>
+        <a class="prism-link" href="#production-art" aria-label="Explore 3D Production and Art from right face"><path d="M496 166 272 319 276 558Z"/><text class="prism-word" x="345" y="355">ART</text></a>
+        </g></g>
+      </svg>
+      <svg class="art art-mobile" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet" aria-label="Floating interactive triangular prism">
+        <defs>
+          <linearGradient id="prismTopMobile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#151515"/><stop offset="1" stop-color="#2c2c2c"/></linearGradient>
+          <linearGradient id="prismLeftMobile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#414141"/><stop offset="1" stop-color="#292929"/></linearGradient>
+          <linearGradient id="prismRightMobile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111"/><stop offset="1" stop-color="#080808"/></linearGradient>
+        </defs>
+        <g transform="translate(0 60)"><g class="floating-prism">
+        <g pointer-events="none" stroke-linejoin="round">
+          <path d="M42 215 347 215 194 329Z" fill="url(#prismTopMobile)" stroke="#545454" stroke-width=".8"/>
+          <path d="M42 215 194 329 197 503Z" fill="url(#prismLeftMobile)" stroke="#686868" stroke-width=".8"/>
+          <path d="M347 215 194 329 197 503Z" fill="url(#prismRightMobile)" stroke="#363636" stroke-width=".8"/>
+          <path d="M42 215 194 329 347 215" fill="none" stroke="#8a8a8a" stroke-width=".7"/>
+        </g>
+        <a class="prism-link" href="#immersive-design" aria-label="Explore Immersive Design from top face"><path d="M42 215 347 215 194 329Z"/><text class="prism-word" x="194" y="264">INTERACTION</text></a>
+        <a class="prism-link" href="#technical-problem-solving" aria-label="Explore Technical Problem Solving from left face"><path d="M42 215 194 329 197 503Z"/><text class="prism-word" x="144" y="359">TECH</text></a>
+        <a class="prism-link" href="#production-art" aria-label="Explore 3D Production and Art from right face"><path d="M347 215 194 329 197 503Z"/><text class="prism-word" x="244" y="359">ART</text></a>
+        </g></g>
+      </svg>
+      <header class="site-header">
+        <a class="brand" href="#home">Aman Kumar<span>Technical Artist / 3D Generalist</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+        </nav>
+      </header>
+    </section>
+    <section class="work-section" id="work" aria-label="Selected work">
+      <div class="work-inner">
+        <nav class="category-links" aria-label="Work categories">
+          <a href="#immersive-design">Immersive Design</a>
+          <a href="#production-art">3D Production/Art</a>
+          <a href="#technical-problem-solving">Technical Problem Solving</a>
+          <a href="#other-work">Other</a>
+        </nav>
+        <!-- To add a video, put its file path in data-video on the matching .video-stage.
+             Example: data-video="videos/my-project.mp4". Optional: data-poster="images/my-poster.jpg". -->
+        <section class="work-category" id="immersive-design" aria-labelledby="immersive-design-title">
+          <div class="category-heading"><h3 id="immersive-design-title">Immersive Design</h3><span>01 / 04</span></div>
+          <div class="video-grid">
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/IM1-clean.mp4"><div class="video-placeholder"><span class="slot-number">01 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Immersive Design first video"></video></div>
+              <div class="video-copy"><span class="video-number">IMMERSIVE DESIGN / 01</span><h4>Interactive Space</h4><p>A look at the immersive design workflow.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/Unity_VR.mp4"><div class="video-placeholder"><span class="slot-number">02 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Unity VR video"></video></div>
+              <div class="video-copy"><span class="video-number">IMMERSIVE DESIGN / 02</span><h4>Unity VR</h4><p>A virtual reality project in Unity.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage image-stage" tabindex="0" aria-label="IV Cannulation VR — coming soon"><img src="images/iv-cannulation-vr-progress.png" alt="IV cannulation VR training scene with a patient and clinical instruments" loading="lazy"><div class="image-stage-status"><span>Coming soon</span></div></div>
+              <div class="video-copy"><span class="video-number">IMMERSIVE DESIGN / 03</span><h4>IV Cannulation VR</h4><p>An immersive IV cannulation training experience.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="work-category" id="production-art" aria-labelledby="production-art-title">
+          <div class="category-heading"><h3 id="production-art-title">3D Production/Art</h3><div class="production-nav"><span>02 / 04</span><button type="button" data-production-autoplay aria-label="Pause automatic 3D Production scrolling" aria-pressed="true" aria-controls="production-track">Ⅱ</button><button type="button" data-production-direction="-1" aria-label="Scroll 3D Production left" aria-controls="production-track">←</button><button type="button" data-production-direction="1" aria-label="Scroll 3D Production right" aria-controls="production-track">→</button></div></div>
+          <div class="video-grid" id="production-track" tabindex="0" aria-label="3D Production videos; scroll horizontally">
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/Anatomyanim.mp4" data-poster="videos/Anatomyanim-poster.jpg"><div class="video-placeholder"><span class="slot-number">04 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Anatomy animation video"></video></div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 01</span><h4>Anatomy Animation</h4><p>Human character modeling and anatomy animation.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/Macnicalrobiot.mp4" data-poster="videos/Macnicalrobiot-poster.jpg"><div class="video-placeholder"><span class="slot-number">05 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Mechanical robot video"></video></div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 02</span><h4>Mechanical Robot</h4><p>Character design, materials and animation in a dramatic scene.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/Product-clean.mp4" data-poster="videos/Product-poster.jpg"><div class="video-placeholder"><span class="slot-number">06 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Product modeling video"></video></div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 03</span><h4>Product Modeling</h4><p>3D vehicle model and product presentation.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/AutomobileCAR.mp4" data-poster="videos/AutomobileCAR-poster.jpg"><div class="video-placeholder"><span class="slot-number">07 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Automobile component video"></video></div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 04</span><h4>Automobile Component</h4><p>Mechanical component modeling and product visualization.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage portrait" data-video="videos/ConceptANIM.mp4" data-poster="videos/ConceptANIM-poster.jpg"><div class="video-placeholder"><span class="slot-number">08 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Concept animation video"></video></div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 05</span><h4>Concept Animation</h4><p>An animated product concept and form study.</p></div>
+            </article>
+            <article class="video-card">
+              <div class="video-stage portrait" data-video="videos/LighitngPerfumeprodcut.mp4" data-poster="videos/LighitngPerfumeprodcut-poster.jpg"><div class="video-placeholder"><span class="slot-number">09 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="Perfume product video"></video></div>
+              <div class="video-variants" role="group" aria-label="Perfume product video stages">
+                <button type="button" data-video="videos/LighitngPerfumeprodcutPreviz.mp4" data-poster="videos/LighitngPerfumeprodcutPreviz-poster.jpg" aria-pressed="false">Previz</button>
+                <button type="button" data-video="videos/LighitngPerfumeprodcutLIGH.mp4" data-poster="videos/LighitngPerfumeprodcutLIGH-poster.jpg" aria-pressed="false">Lighting</button>
+                <button type="button" data-video="videos/LighitngPerfumeprodcut.mp4" data-poster="videos/LighitngPerfumeprodcut-poster.jpg" aria-pressed="true">Final</button>
+              </div>
+              <div class="video-copy"><span class="video-number">3D PRODUCTION / 06</span><h4>Perfume Product</h4><p>Explore the previz, lighting pass and finished product animation.</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="work-category" id="technical-problem-solving" aria-labelledby="technical-problem-solving-title">
+          <div class="category-heading"><h3 id="technical-problem-solving-title">Technical Problem Solving</h3><span>03 / 04</span></div>
+          <div class="video-grid">
+            <article class="video-card tech-card">
+              <details class="tech-details">
+                <summary>
+                  <span class="tech-stage"><img src="images/auto-car-rig-thumb.webp" alt="Auto car rig thumbnail showing a wireframe vehicle rig and a Unity-ready car" loading="lazy"><span class="tech-stage-label">Blender → Unity</span></span>
+                  <span class="tech-meta"><span class="video-number">PROBLEM SOLVING / 01</span><span class="tech-title-row"><span class="tech-title">Auto Car Rig Tool</span><span class="tech-arrow" aria-hidden="true">+</span></span></span>
+                </summary>
+                <div class="tech-description"><p>A tool workflow for rigging a car in Blender and taking it into Unity. It brings the vehicle rig and handoff steps into a repeatable pipeline for real-time animation.</p></div>
+              </details>
+            </article>
+            <article class="video-card tech-card">
+              <details class="tech-details">
+                <summary>
+                  <span class="tech-stage"><img src="images/modular-environment-thumb.webp" alt="Modular environment thumbnail showing reusable sci-fi corridor pieces" loading="lazy"><span class="tech-stage-label">Reusable scene kit</span></span>
+                  <span class="tech-meta"><span class="video-number">PROBLEM SOLVING / 02</span><span class="tech-title-row"><span class="tech-title">Modular Environment</span><span class="tech-arrow" aria-hidden="true">+</span></span></span>
+                </summary>
+                <div class="tech-description"><p>An environment built from reusable pieces that can be arranged into different layouts. Consistent scale and organized modules make scene changes easier to manage.</p></div>
+              </details>
+            </article>
+            <article class="video-card tech-card">
+              <details class="tech-details">
+                <summary>
+                  <span class="tech-stage"><img src="images/blender-web-ipr-thumb.webp" alt="Blender to web IPR thumbnail showing a 3D viewport, live preview, and camera keyframe timeline" loading="lazy"><span class="tech-stage-label">Camera animation pipeline</span></span>
+                  <span class="tech-meta"><span class="video-number">PROBLEM SOLVING / 03</span><span class="tech-title-row"><span class="tech-title">Blender to Web IPR</span><span class="tech-arrow" aria-hidden="true">+</span></span></span>
+                </summary>
+                <div class="tech-description"><p>A pipeline for viewing a Blender scene through a web IPR window while reviewing camera animation. The preview connects scene framing and camera keyframes to a browser-based view.</p></div>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="work-category" id="other-work" aria-labelledby="other-work-title">
+          <div class="category-heading"><h3 id="other-work-title">Other</h3><span>04 / 04</span></div>
+          <div class="video-grid">
+            <article class="video-card">
+              <div class="video-stage" data-video="videos/Comp.mp4" data-poster="videos/Comp-poster.jpg"><div class="video-placeholder"><span class="slot-number">13 / 13</span><span class="slot-status">Video coming soon</span></div><video controls playsinline preload="metadata" aria-label="VFX compositing video"></video></div>
+              <div class="video-copy"><span class="video-number">OTHER / 01</span><h4>VFX Compositing</h4><p>VFX compositing and shot integration workflow.</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="details about" id="about" aria-labelledby="about-title">
+      <div class="details-inner">
+        <div class="about-intro">
+          <div><span class="eyebrow">About</span><h2 id="about-title">Aman<br>Kumar.</h2></div>
+          <div class="about-summary"><p class="about-role">Technical Artist<br>3D Generalist</p><p>Creating 3D assets, production tools and interactive experiences across Blender and Unity.</p></div>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-main">
+            <section class="profile-block" aria-labelledby="experience-title">
+              <h3 class="profile-title" id="experience-title">Work experience</h3>
+              <h4 class="company-name">Learning Pad | Fixity Technologies</h4>
+              <div class="experience-timeline">
+                <article class="experience-item">
+                  <time class="timeline-date" datetime="2025-05">May 2025 – Present</time>
+                  <h5 class="role">Technical Artist | Full-time</h5>
+                  <ul>
+                    <li>Build custom Blender tools for production automation, asset validation and location-based labeling.</li>
+                    <li>Develop workflows to search, identify and extract reusable assets from large GLB libraries.</li>
+                    <li>Collaborate with artists and developers on efficient asset handoffs and interactive Blender / Unity projects.</li>
+                  </ul>
+                </article>
+                <article class="experience-item">
+                  <span class="timeline-date">November 2022 – May 2025</span>
+                  <h5 class="role">Consultant – 3D Artist</h5>
+                  <ul>
+                    <li>Created educational 3D models, animations and production-ready assets alongside ongoing studies.</li>
+                    <li>Prepared assets with team members for downstream development and integration.</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+          </div>
+          <div class="profile-aside">
+            <section class="profile-block" aria-labelledby="tools-title">
+              <h3 class="profile-title" id="tools-title">Tools</h3>
+              <ul class="profile-list">
+                <li>Blender, Maya, Cinema 4D</li>
+                <li>Houdini</li>
+                <li>Unity, Unreal Engine</li>
+                <li>Git, GitHub</li>
+                <li>AI-assisted development MCP workflows</li>
+              </ul>
+            </section>
+            <section class="profile-block" aria-labelledby="skills-title">
+              <h3 class="profile-title" id="skills-title">Skills</h3>
+              <ul class="profile-list">
+                <li>3D modeling &amp; animation</li>
+                <li>Rigging</li>
+                <li>Workflow automation</li>
+                <li>Rapid prototyping</li>
+                <li>VR/XR content development</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <section class="education-section" aria-labelledby="education-title">
+          <h3 class="profile-title" id="education-title">Education</h3>
+          <div class="education-grid">
+            <article class="education-item"><h4>Diploma in Animation and Cinematic Arts</h4><p>MAAC, Chandigarh | Two-year diploma</p><span class="dates">June 2023 – Jan 2025</span></article>
+            <article class="education-item"><h4>Bachelor of Science in Animation</h4><p>IK Gujral Punjab Technical University, Punjab</p><span class="dates">2023 – 2026</span></article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="details contact" id="contact" aria-labelledby="contact-title">
+      <div class="details-inner">
+        <span class="eyebrow">Contact</span><h2 id="contact-title">Let's connect.</h2>
+        <a class="contact-primary" href="mailto:amankumar8080443@gmail.com">amankumar8080443@gmail.com</a>
+        <div class="contact-grid">
+          <div class="contact-item"><span>GitHub</span><a href="https://github.com/Amank12721" target="_blank" rel="noopener noreferrer">github.com/Amank12721 ↗</a></div>
+          <div class="contact-item"><span>Instagram</span><a href="https://www.instagram.com/cg.insight/" target="_blank" rel="noopener noreferrer">@cg.insight ↗</a></div>
+          <div class="contact-item"><span>Phone</span><a href="tel:+919856970004">+91 985 6970 004</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Aman Kumar · Technical Artist / 3D Generalist</footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '×' : '☰';
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      }
+    });
+    document.querySelectorAll('.video-stage').forEach(stage => {
+      const source = (stage.dataset.video || '').trim();
+      if (!source) return;
+      const video = stage.querySelector('video');
+      const start = Number(stage.dataset.start || 0);
+      if (start > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = start; }, { once: true });
+      video.src = source;
+      if (stage.dataset.poster) video.poster = stage.dataset.poster;
+      stage.classList.add('has-video');
+    });
+    document.querySelectorAll('.video-variants').forEach(group => {
+      group.addEventListener('click', event => {
+        const selected = event.target.closest('button[data-video]');
+        if (!selected || !group.contains(selected) || selected.getAttribute('aria-pressed') === 'true') return;
+        const stage = group.closest('.video-card').querySelector('.video-stage');
+        const video = stage.querySelector('video');
+        video.pause();
+        video.poster = selected.dataset.poster;
+        video.src = selected.dataset.video;
+        video.load();
+        group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+      });
+    });
+    const productionTrack = document.getElementById('production-track');
+    const productionButtons = document.querySelectorAll('[data-production-direction]');
+    const productionAutoplayButton = document.querySelector('[data-production-autoplay]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let productionAutoplay = !reducedMotion.matches;
+    let productionAutoDirection = 1;
+    let productionHovered = false;
+    let productionLastInteraction = 0;
+    const markProductionInteraction = () => { productionLastInteraction = Date.now(); };
+    const updateProductionAutoplayButton = () => {
+      productionAutoplayButton.setAttribute('aria-pressed', String(productionAutoplay));
+      productionAutoplayButton.setAttribute('aria-label', productionAutoplay ? 'Pause automatic 3D Production scrolling' : 'Resume automatic 3D Production scrolling');
+      productionAutoplayButton.textContent = productionAutoplay ? 'Ⅱ' : '▶';
+    };
+    const updateProductionButtons = () => {
+      const end = productionTrack.scrollWidth - productionTrack.clientWidth;
+      productionButtons.forEach(button => {
+        button.disabled = Number(button.dataset.productionDirection) < 0
+          ? productionTrack.scrollLeft <= 2
+          : productionTrack.scrollLeft >= end - 2;
+      });
+    };
+    productionButtons.forEach(button => button.addEventListener('click', () => {
+      markProductionInteraction();
+      const card = productionTrack.querySelector('.video-card');
+      const gap = parseFloat(getComputedStyle(productionTrack).columnGap) || 0;
+      productionTrack.scrollBy({ left: Number(button.dataset.productionDirection) * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    }));
+    productionAutoplayButton.addEventListener('click', () => {
+      productionAutoplay = !productionAutoplay;
+      markProductionInteraction();
+      updateProductionAutoplayButton();
+    });
+    productionTrack.addEventListener('mouseenter', () => { productionHovered = true; });
+    productionTrack.addEventListener('mouseleave', () => { productionHovered = false; });
+    productionTrack.addEventListener('pointerdown', markProductionInteraction, { passive: true });
+    productionTrack.addEventListener('wheel', markProductionInteraction, { passive: true });
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) productionAutoplay = false;
+      updateProductionAutoplayButton();
+    });
+    window.setInterval(() => {
+      if (!productionAutoplay || document.hidden || productionHovered || productionTrack.contains(document.activeElement) || Date.now() - productionLastInteraction < 8000) return;
+      if (Array.from(productionTrack.querySelectorAll('video')).some(video => !video.paused && !video.ended)) return;
+      const bounds = productionTrack.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      const end = productionTrack.scrollWidth - productionTrack.clientWidth;
+      if (end <= 2) return;
+      if (productionTrack.scrollLeft >= end - 2) productionAutoDirection = -1;
+      if (productionTrack.scrollLeft <= 2) productionAutoDirection = 1;
+      const card = productionTrack.querySelector('.video-card');
+      const gap = parseFloat(getComputedStyle(productionTrack).columnGap) || 0;
+      productionTrack.scrollBy({ left: productionAutoDirection * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    }, 4500);
+    productionTrack.addEventListener('scroll', updateProductionButtons, { passive: true });
+    window.addEventListener('resize', updateProductionButtons);
+    updateProductionAutoplayButton();
+    updateProductionButtons();
+  </script>
+</body>
+</html>
