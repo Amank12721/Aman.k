@@ -5,7 +5,7 @@ const poster = file => file.includes("/") ? file : `showcase/posters/${file}.web
 function caseStudy(id, title, summary, pages) {
   return {
     id, title, summary, pages, category: "Technical Art",
-    cover: `portfolio/cases/${id}-blue.png`, pdf: `showcase/studies/${id}/${id}.pdf`
+    cover: studies[id]?.demo?.poster || `portfolio/cases/${id}-blue.png`, pdf: `showcase/studies/${id}/${id}.pdf`
   };
 }
 const studies = {
@@ -283,6 +283,9 @@ function showPDF(project) {
   scroller.tabIndex = 0;
   scroller.setAttribute("role", "region");
   scroller.setAttribute("aria-label", project.title + " PDF");
+  const demo = studies[project.id].demo;
+  const intro = demo && createDemo(demo);
+  if (intro) scroller.append(intro);
   screenArea.append(scroller);
   $("#pdf-file").href = project.pdf;
   const position = $("#pdf-position");
@@ -295,17 +298,24 @@ function showPDF(project) {
   });
   let zoom = 1;
   let loading, observer, disposed = false;
+  function pageCenter() {
+    return (scroller.scrollTop + scroller.clientHeight / 2 - (intro?.offsetHeight || 0)) / (pages[0].offsetHeight + 12);
+  }
   function updatePosition() {
-    const index = Math.floor((scroller.scrollTop + scroller.clientHeight / 2) / (pages[0].offsetHeight + 12));
+    const index = Math.max(0, Math.floor(pageCenter()));
     position.textContent = Math.min(index + 1, pages.length) + " / " + pages.length;
   }
   function resize(value, initial = false) {
-    const oldHeight = pages[0].offsetHeight + 12;
-    const center = (scroller.scrollTop + scroller.clientHeight / 2) / oldHeight;
+    const center = pageCenter();
+    const top = intro?.offsetHeight || 0;
+    const zooming = value !== zoom;
     zoom = Math.min(3, Math.max(1, value));
     const width = Math.min(scroller.clientWidth - 16, (scroller.clientHeight - 24) * .8);
     scroller.style.setProperty("--page-width", Math.floor(width * zoom) + "px");
-    scroller.scrollTop = initial ? 0 : center * (pages[0].offsetHeight + 12) - scroller.clientHeight / 2;
+    if (initial) scroller.scrollTop = 0;
+    else if (scroller.scrollTop >= top || zooming) {
+      scroller.scrollTop = top + Math.max(0, center * (pages[0].offsetHeight + 12) - scroller.clientHeight / 2);
+    }
     scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
     $("#smaller").disabled = zoom === 1;
     $("#larger").disabled = zoom === 3;
@@ -341,7 +351,10 @@ function showPDF(project) {
     const frame = document.createElement("iframe");
     frame.title = project.title + " case study PDF";
     frame.src = project.pdf + "#pagemode=none&view=Fit";
-    screenArea.replaceChildren(frame);
+    if (intro) {
+      pages.forEach(page => page.remove());
+      scroller.append(frame);
+    } else screenArea.replaceChildren(frame);
   }
   async function load() {
     const pdfjs = await import("../showcase/pdfjs/pdf.min.mjs");
@@ -369,12 +382,9 @@ function showPDF(project) {
   };
 }
 const toggleBrief = $("#toggle-brief");
-function setDemo(demo) {
-  const slot = $("#case-demo");
-  slot.querySelector("video")?.pause();
-  slot.replaceChildren();
-  slot.hidden = !demo;
-  if (!demo) return;
+function createDemo(demo) {
+  const slot = document.createElement("div");
+  slot.id = "case-demo";
   const play = button("", () => {
     const video = document.createElement("video");
     video.controls = true;
@@ -394,6 +404,7 @@ function setDemo(demo) {
   caption.innerHTML = playIcon + " Play demo <time>" + demo.duration + "</time>";
   play.append(img, caption);
   slot.append(play);
+  return slot;
 }
 function expandBrief(open) {
   toggleBrief.setAttribute("aria-expanded", String(open));
@@ -410,7 +421,6 @@ function openViewer(p, group) {
   $("#story").textContent = p.story || "";
   const brief = $("#brief");
   brief.hidden = !p.pdf;
-  setDemo(studies[p.id]?.demo);
   if (p.pdf) {
     const study = studies[p.id];
     expandBrief(false);
@@ -446,7 +456,7 @@ $("#close").onclick = () => viewer.close();
 $(".reel").onclick = () => openViewer(reel, [reel]);
 $("#quickcomp-link").onclick = () => openViewer(quickcomp, [quickcomp]);
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
-viewer.onclose = () => { setDemo(null); clearMedia(); syncCover(); };
+viewer.onclose = () => { clearMedia(); syncCover(); };
 viewer.onkeydown = event => {
   if (active.pdf || event.target.tagName === "VIDEO" || event.altKey || event.metaKey || event.ctrlKey) return;
   if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
