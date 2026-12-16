@@ -51,7 +51,7 @@ const projectCatalog = [
   },
   {
     title: "Reference to MetaHuman", category: "Technical Art", discipline: "Character pipeline · Blender & Unreal Engine",
-    image: "portfolio/metahuman.webp", alternate: "portfolio/metahuman-expressions.webp",
+    image: "portfolio/metahuman.webp?v=cover2", alternate: "portfolio/metahuman-expressions.webp",
     video: "portfolio/metahuman.mp4", duration: "00:45",
     story: "I matched the MetaHuman face to a portrait, refined the hair and clothing in Blender, then tested facial expressions in Unreal Engine. The close-ups start at 00:20."
   },
