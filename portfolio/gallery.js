@@ -10,6 +10,10 @@ function caseStudy(id, title, summary, pages) {
 }
 const studies = {
   lptoolkit: {
+    demo: {
+      title: "Label Sync", duration: "00:28",
+      src: "portfolio/cases/label-sync.mp4", poster: "portfolio/cases/label-sync.webp"
+    },
     skills: "Blender · Python · Unity",
     challenge: "Placing the same label twice can put it on different parts of a model or show it at different times.",
     work: "I built a Blender tool that pairs each label with a point on the model and exports its position and frame range as JSON.",
@@ -201,7 +205,8 @@ function filterBy(key) {
     card.className = "project";
     if (p.status === "In progress") card.classList.add("in-progress");
     card.setAttribute("aria-haspopup", "dialog");
-    const meta = p.pdf ? "PDF · " + p.pages + " pages" : p.video ? playIcon + p.duration : p.status;
+    const demo = studies[p.id]?.demo;
+    const meta = demo ? playIcon + demo.duration + " · PDF" : p.pdf ? "PDF · " + p.pages + " pages" : p.video ? playIcon + p.duration : p.status;
     const caption = key === "featured" ? featuredCopy[index] : p.summary || p.discipline;
     card.innerHTML = `<span class="project-meta">${p.pdf && key === "technical-art" ? "Case study" : p.category}<span>${meta}</span></span>
       <span class="title">${p.title}</span><span class="summary">${caption}</span>`;
@@ -364,6 +369,32 @@ function showPDF(project) {
   };
 }
 const toggleBrief = $("#toggle-brief");
+function setDemo(demo) {
+  const slot = $("#case-demo");
+  slot.querySelector("video")?.pause();
+  slot.replaceChildren();
+  slot.hidden = !demo;
+  if (!demo) return;
+  const play = button("", () => {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute("aria-label", demo.title + " workflow demo");
+    video.poster = demo.poster;
+    video.src = demo.src;
+    slot.replaceChildren(video);
+    video.focus({preventScroll:true});
+    video.play().catch(() => {}); // Keep native controls available.
+  });
+  play.setAttribute("aria-label", "Play " + demo.title + " demo, " + demo.duration);
+  const img = new Image();
+  img.alt = "";
+  img.src = demo.poster;
+  const caption = document.createElement("span");
+  caption.innerHTML = playIcon + " Play demo <time>" + demo.duration + "</time>";
+  play.append(img, caption);
+  slot.append(play);
+}
 function expandBrief(open) {
   toggleBrief.setAttribute("aria-expanded", String(open));
   toggleBrief.lastElementChild.textContent = open ? "−" : "+";
@@ -379,6 +410,7 @@ function openViewer(p, group) {
   $("#story").textContent = p.story || "";
   const brief = $("#brief");
   brief.hidden = !p.pdf;
+  setDemo(studies[p.id]?.demo);
   if (p.pdf) {
     const study = studies[p.id];
     expandBrief(false);
@@ -414,7 +446,7 @@ $("#close").onclick = () => viewer.close();
 $(".reel").onclick = () => openViewer(reel, [reel]);
 $("#quickcomp-link").onclick = () => openViewer(quickcomp, [quickcomp]);
 viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
-viewer.onclose = () => { clearMedia(); syncCover(); };
+viewer.onclose = () => { setDemo(null); clearMedia(); syncCover(); };
 viewer.onkeydown = event => {
   if (active.pdf || event.target.tagName === "VIDEO" || event.altKey || event.metaKey || event.ctrlKey) return;
   if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
