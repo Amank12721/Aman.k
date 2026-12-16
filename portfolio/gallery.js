@@ -28,7 +28,7 @@ const studies = {
     result: "An artist can adjust one shot and share the camera move as JSON without changing the 3D model."
   }
 };
-const projects = [
+const projectCatalog = [
   {
     title: "Reactor Training VR", category: "Immersive", discipline: "VR training · Unity",
     image: "valves", alternate: "reactor", video: "videos/IM1-clean.mp4", duration: "00:50",
@@ -104,6 +104,10 @@ const projects = [
     story: "A desktop microphone composite. The shot brings the object into the filmed scene by matching its perspective, lighting and contact shadows."
   }
 ];
+const showUnfinished = false;
+const projects = projectCatalog.filter(p =>
+  showUnfinished || !["In progress", "Coming soon"].includes(p.status)
+);
 const quickcomp = {
   title: "QuickCOMP", category: "Previsualization", discipline: "Composition · Sketch to 3D",
   video: "portfolio/quickcomp-blue.mp4", poster: "portfolio/quickcomp.webp",
@@ -182,6 +186,7 @@ const groups = new Map(tracks.map(([key, label, category]) => {
 }));
 groups.set("featured", featured);
 groups.set("all", tracks.slice(1,-1).flatMap(([key]) => groups.get(key)));
+$("#browse").firstChild.textContent = `View all ${groups.get("all").length} projects `;
 let selectedKey;
 function filterBy(key) {
   selectedKey = key;
