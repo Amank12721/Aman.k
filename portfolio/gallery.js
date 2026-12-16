@@ -109,7 +109,7 @@ const quickcomp = {
   story: "I sketched the van and telescope in perspective, then blocked out the same shot in Blender to check the camera angle, scale and spacing."
 };
 const reel = {
-  title: "Aman Kumar — Showreel", category: "Selected work", video: "portfolio/aman-kumar-reel.mp4",
+  title: "Aman.k — Showreel", category: "Selected work", video: "portfolio/aman-kumar-reel.mp4",
   poster: "portfolio/showreel.webp", story: "20 seconds of character animation, VR training and product visualization. Silent reel."
 };
 const playIcon = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1 11 7 1 13Z"/></svg>';

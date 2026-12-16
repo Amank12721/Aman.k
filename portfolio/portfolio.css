@@ -34,7 +34,7 @@
 .actions a {gap:8px}
 .eyeline {font-size:clamp(12px,1vw,16px)}
 .projects {padding-top:clamp(35px,3.3vw,66px)}
-#work-owner {display:inline-flex;align-items:center;gap:10px;font:12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#ccc;margin-bottom:12px}
+#work-owner {display:inline-flex;align-items:center;gap:10px;font:12px var(--mono);letter-spacing:.08em;color:#ccc;margin-bottom:12px}
 #work-owner span {color:var(--hot);font:17px Arial}
 #work-owner:hover {color:var(--ink)}
 .toolbar {flex-direction:row;align-items:center;margin-bottom:18px}
