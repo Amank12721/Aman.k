@@ -5,7 +5,8 @@ const poster = file => file.includes("/") ? file : `showcase/posters/${file}.web
 function caseStudy(id, title, summary, pages) {
   return {
     id, title, summary, pages, category: "Technical Art",
-    cover: studies[id]?.demo?.poster || `portfolio/cases/${id}-blue.png`, pdf: `showcase/studies/${id}/${id}.pdf`
+    cover: studies[id]?.demo?.poster || `portfolio/cases/${id}-blue.png`,
+    pdf: `showcase/studies/${id}/${id}.pdf` + (id === "lptoolkit" ? "?v=blender" : "")
   };
 }
 const studies = {
