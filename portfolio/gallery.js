@@ -176,12 +176,12 @@ const tracks = [
 const featured = [
   projects.find(p => p.id === "lptoolkit"),
   projects.find(p => p.title === "Reactor Training VR"),
-  projects.find(p => p.title === "Perfume Product")
+  projects.find(p => p.title === "Shoulder & Biceps Rig")
 ];
 const featuredCopy = [
   "I built a Blender tool to sync 3D labels and timing across the web and Unity.",
   "I worked on the reactor environment and brought the training sequence into Unity with the team.",
-  "I animated and lit a perfume bottle. Compare the camera blocking, lighting pass and final shot."
+  "I animated the shoulder and elbow in Unreal Engine to show how the muscles move as the arm lifts and bends."
 ];
 const groups = new Map(tracks.map(([key, label, category]) => {
   const items = projects.filter(p => p.category === category);
