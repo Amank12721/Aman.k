@@ -49,6 +49,12 @@ const projectCatalog = [
     },
     story: "I blocked out the camera move, then adjusted lighting and reflections to keep the blue glass visible against the water. Switch between passes to see how the shot developed."
   },
+  {
+    title: "Reference to MetaHuman", category: "Technical Art", discipline: "Character pipeline · Blender & Unreal Engine",
+    image: "portfolio/metahuman.webp", alternate: "portfolio/metahuman-expressions.webp",
+    video: "portfolio/metahuman.mp4", duration: "00:45",
+    story: "I matched the MetaHuman face to a portrait, refined the hair and clothing in Blender, then tested facial expressions in Unreal Engine. The close-ups start at 00:20."
+  },
   caseStudy("camkit", "LP CamKit", "Keyframe camera moves in the browser", 8),
   {
     title: "Shoulder & Biceps Rig", category: "3D Production", order: 2, discipline: "Muscle animation · Unreal Engine",
