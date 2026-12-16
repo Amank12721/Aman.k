@@ -50,10 +50,10 @@ const projectCatalog = [
     story: "I blocked out the camera move, then adjusted lighting and reflections to keep the blue glass visible against the water. Switch between passes to see how the shot developed."
   },
   {
-    title: "Reference to MetaHuman", category: "Technical Art", discipline: "Character pipeline · Blender & Unreal Engine",
-    image: "portfolio/metahuman.webp?v=cover2", alternate: "portfolio/metahuman-expressions.webp",
+    title: "Reference to MetaHuman", category: "Technical Art", discipline: "Character creation · Facial animation",
+    image: "portfolio/metahuman.webp?v=reference", alternate: "portfolio/metahuman-expressions.webp",
     video: "portfolio/metahuman.mp4", duration: "00:45",
-    story: "I matched the MetaHuman face to a portrait, refined the hair and clothing in Blender, then tested facial expressions in Unreal Engine. The close-ups start at 00:20."
+    story: "I used a reference portrait to match the face, hair and clothing of the MetaHuman. The facial animation close-ups start at 00:20."
   },
   caseStudy("camkit", "LP CamKit", "Keyframe camera moves in the browser", 8),
   {
