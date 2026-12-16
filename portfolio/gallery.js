@@ -50,8 +50,8 @@ const projectCatalog = [
     story: "I blocked out the camera move, then adjusted lighting and reflections to keep the blue glass visible against the water. Switch between passes to see how the shot developed."
   },
   {
-    title: "Reference to MetaHuman", category: "Technical Art", discipline: "Character creation · Facial animation",
-    image: "portfolio/metahuman.webp?v=reference", alternate: "portfolio/metahuman-expressions.webp",
+    title: "MetaHuman Workflow", category: "Technical Art", discipline: "Character creation · Facial animation",
+    image: "portfolio/metahuman.webp?v=workflow", alternate: "portfolio/metahuman-expressions.webp",
     video: "portfolio/metahuman.mp4", duration: "00:45",
     story: "I used a reference portrait to match the face, hair and clothing of the MetaHuman. The facial animation close-ups start at 00:20."
   },
