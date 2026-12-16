@@ -46,9 +46,10 @@ const projects = [
   },
   caseStudy("camkit", "LP CamKit", "Keyframe camera moves in the browser", 8),
   {
-    title: "Mechanical Robot", category: "3D Production", order: 2, discipline: "Character animation · Lighting",
-    image: "robot", video: "videos/Macnicalrobiot.mp4", duration: "00:08",
-    story: "A short character study in a dim industrial space. The movement of a single lit eye and the timing of the head turn give the robot a sense of attention."
+    title: "Shoulder & Biceps Rig", category: "3D Production", order: 2, discipline: "Muscle animation · Unreal Engine",
+    image: "portfolio/shoulder-biceps.webp", alternate: "portfolio/shoulder-controls.webp",
+    video: "portfolio/shoulder-biceps.mp4", duration: "00:30",
+    story: "I used FK controls in Unreal Engine to animate the shoulder and elbow. The first sequence shows the rig as the arm lifts and rotates. A close-up shows how the biceps changes shape as the elbow bends and straightens."
   },
   {
     title: "Unity VR Workshop", category: "Immersive", discipline: "Interaction design · Unity",
