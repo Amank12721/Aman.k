@@ -50,6 +50,10 @@
 #contribution {color:var(--hot);font-size:11px;margin-top:16px}
 .pdf-view {width:min(1230px,96vw)}
 .pdf-view .viewer-inner {grid-template-columns:clamp(300px,29%,380px) minmax(0,1fr)}
+@media(min-width:921px) {
+  .pdf-view:has(#case-demo) {width:min(1640px,96vw)}
+  .pdf-view:has(#case-demo) .viewer-inner {grid-template-columns:clamp(300px,24%,360px) minmax(0,1fr)}
+}
 .pdf-view .viewer-top {grid-column:1/-1;border-bottom:1px solid var(--rule)}
 #brief {overflow:auto;scrollbar-color:#545454 transparent}
 #case-demo {
