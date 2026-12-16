@@ -38,10 +38,8 @@
 #work-owner span {color:var(--hot);font:17px Arial}
 #work-owner:hover {color:var(--ink)}
 .toolbar {flex-direction:row;align-items:center;margin-bottom:18px}
-#copy-link,#browse {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
-#copy-link {color:#c0c0c3;padding:10px 0}
-#copy-link:hover,#browse:hover {color:var(--hot)}
-#share-url {background:#19191a;border:1px solid var(--rule);width:100%;padding:14px;margin-bottom:22px}
+#browse {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+#browse:hover {color:var(--hot)}
 #filters {gap:0 clamp(22px,3vw,60px);border-bottom:1px solid var(--rule);margin-bottom:28px}
 #filters button {position:relative;border-radius:0;padding:13px 0 17px;letter-spacing:-.02em;font-size:clamp(15px,1.16vw,21px);font-weight:600}
 #filters button[data-key=all] {margin-left:auto}
@@ -79,7 +77,6 @@
   .eyeline {font-size:10px}
   .toolbar {gap:8px;margin-bottom:17px}
   .toolbar h2 {font-size:clamp(26px,7vw,34px)}
-  #copy-link {font-size:13px;gap:6px}
   #filters {gap:7px;border-bottom:none; margin-bottom:22px}
   #filters button {font-size:13px;padding:7px 12px;border:1px solid var(--rule);border-radius:25px}
   #filters button[data-key=all] {margin:0}
@@ -98,8 +95,6 @@
   nav {gap:10px;font-size:12px}
   nav .reach span {display:none}
   .actions {gap:14px;font-size:13px}
-  #copy-link {font-size:12px}
-  #copy-link svg {display:none}
   .eyeline {gap:7px}
   .eyeline:before {width:12px}
 }

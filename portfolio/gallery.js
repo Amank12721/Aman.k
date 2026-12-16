@@ -190,8 +190,6 @@ function filterBy(key) {
   filtered = groups.get(key);
   $("#work-owner").hidden = key === "featured";
   $("#browse").hidden = key === "all";
-  $("#share-url").hidden = true;
-  $("#copy-link span").textContent = "Copy link";
   $("#gallery").replaceChildren(...filtered.map((p, index) => {
     const card = button("", () => openViewer(p, filtered));
     const loading = index < 3 ? "eager" : "lazy";
@@ -235,24 +233,6 @@ $("#browse").onclick = () => {
   choose("all");
   $("#filters [data-key=all]").focus({preventScroll:true});
 };
-let resetCopy;
-$("#copy-link").onclick = async () => {
-  const link = selectionURL(selectedKey).href;
-  try {
-    await navigator.clipboard.writeText(link);
-    $("#copy-link span").textContent = "Link copied";
-    $("#feedback").textContent = "Portfolio link copied";
-    clearTimeout(resetCopy);
-    resetCopy = setTimeout(() => $("#copy-link span").textContent = "Copy link", 2200);
-  } catch {
-    const field = $("#share-url");
-    field.hidden = false;
-    field.value = link;
-    field.focus();
-    field.select();
-  }
-};
-
 let releasePDF;
 function clearMedia() {
   releasePDF?.();
