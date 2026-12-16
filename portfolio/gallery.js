@@ -114,7 +114,7 @@ const quickcomp = {
   story: "I sketched the van and telescope in perspective, then blocked out the same shot in Blender to check the camera angle, scale and spacing."
 };
 const reel = {
-  title: "Aman.k — Showreel", category: "Selected work", video: "portfolio/aman-kumar-reel.mp4?v=motion40",
+  title: "Aman.k — Showreel", category: "Portfolio", video: "portfolio/aman-kumar-reel.mp4?v=motion40",
   poster: "portfolio/showreel.webp?v=motion40", story: "Muscle rigging, character and anatomy animation, Unity VR interactions, and product motion design. Music by James Gargette (PYNCHON)."
 };
 const playIcon = '<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1 11 7 1 13Z"/></svg>';
