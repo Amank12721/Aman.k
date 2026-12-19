@@ -57,7 +57,8 @@ const projectCatalog = [
   },
   {
     id: "rumble", title: "RUMBLE · Monster Truck", category: "Technical Art", discipline: "Vehicle rigging · Unreal Engine 5",
-    image: "portfolio/rumble-rig.webp", video: "portfolio/Truck_Portfolio.mp4", duration: "00:32",
+    image: "portfolio/rumble-cover.webp", alternate: "portfolio/rumble-controls.webp",
+    video: "portfolio/Truck_Portfolio.mp4", duration: "00:32",
     story: "I rigged the steering and suspension in Blender, then tested the truck on sand dunes in Unreal Engine 5. Watch how the wheels move on landing and how the tyres leave tracks and kick up dust."
   },
   caseStudy("camkit", "LP CamKit", "Keyframe camera moves in the browser", 8),
