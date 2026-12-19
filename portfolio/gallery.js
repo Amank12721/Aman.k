@@ -55,6 +55,11 @@ const projectCatalog = [
     video: "portfolio/metahuman.mp4", duration: "00:45",
     story: "I used a reference portrait to match the face, hair and clothing of the MetaHuman. The facial animation close-ups start at 00:20."
   },
+  {
+    id: "rumble", title: "RUMBLE · Monster Truck", category: "Technical Art", discipline: "Vehicle rigging · Unreal Engine 5",
+    image: "portfolio/Truck_Cover.jpg", video: "portfolio/Truck_Portfolio.mp4", duration: "00:32",
+    story: "I rigged the steering and suspension in Blender, then tested the truck on sand dunes in Unreal Engine 5. Watch how the wheels move on landing and how the tyres leave tracks and kick up dust."
+  },
   caseStudy("camkit", "LP CamKit", "Keyframe camera moves in the browser", 8),
   {
     title: "Shoulder & Biceps Rig", category: "3D Production", order: 2, discipline: "Muscle animation · Unreal Engine",
@@ -182,12 +187,14 @@ const tracks = [
 const featured = [
   projects.find(p => p.id === "lptoolkit"),
   projects.find(p => p.title === "Reactor Training VR"),
-  projects.find(p => p.title === "Shoulder & Biceps Rig")
+  projects.find(p => p.title === "Shoulder & Biceps Rig"),
+  projects.find(p => p.id === "rumble")
 ];
 const featuredCopy = [
   "I built a Blender tool to sync 3D labels and timing across the web and Unity.",
   "I worked on the reactor environment and brought the training sequence into Unity with the team.",
-  "I animated the shoulder and elbow in Unreal Engine to show how the muscles move as the arm lifts and bends."
+  "I animated the shoulder and elbow in Unreal Engine to show how the muscles move as the arm lifts and bends.",
+  "I rigged the truck in Blender and tested its suspension in Unreal Engine 5."
 ];
 const groups = new Map(tracks.map(([key, label, category]) => {
   const items = projects.filter(p => p.category === category);
@@ -204,6 +211,7 @@ function filterBy(key) {
   const chosen = $("#filters").querySelector('[data-key="' + key + '"]');
   select($("#filters"), chosen);
   filtered = groups.get(key);
+  $("#gallery").dataset.category = key;
   $("#work-owner").hidden = key === "featured";
   $("#browse").hidden = key === "all";
   $("#gallery").replaceChildren(...filtered.map((p, index) => {

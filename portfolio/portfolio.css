@@ -34,6 +34,12 @@
 .actions a {gap:8px}
 .eyeline {font-size:clamp(12px,1vw,16px)}
 .projects {padding-top:clamp(35px,3.3vw,66px)}
+@media(min-width:721px) {
+  #gallery[data-category="featured"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1280px) {
+  #gallery[data-category="featured"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 #work-owner {display:inline-flex;align-items:center;gap:10px;font:12px var(--mono);letter-spacing:.08em;color:#ccc;margin-bottom:12px}
 #work-owner span {color:var(--hot);font:17px Arial}
 #work-owner:hover {color:var(--ink)}
